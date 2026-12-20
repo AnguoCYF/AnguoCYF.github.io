@@ -31,6 +31,22 @@
     });
     if(count) count.textContent = chinese ? "共 " + total + " 篇" : total + (total === 1 ? " publication" : " publications");
   }));
+  document.querySelector('[data-filter="selected"]').click();
+  document.querySelectorAll('.bib').forEach(button => {
+    const field = button.parentElement.nextElementSibling;
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(field.value);
+        button.textContent = chinese ? '已复制' : 'Copied';
+        setTimeout(() => button.textContent = label, 1800);
+      } catch {
+        field.hidden = false;
+        field.focus();
+        field.select();
+      }
+    });
+  });
   // Conceptual graph: fixed normalised positions, not experimental data.
   const canvas = document.querySelector(".graph-visual");
   if(canvas && canvas.getContext) {
